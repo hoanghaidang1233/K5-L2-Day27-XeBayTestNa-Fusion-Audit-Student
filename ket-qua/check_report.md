@@ -29,4 +29,18 @@ Phân biệt đồng bộ và calibration (px trung vị, `ket-qua/qc_px_static_
 
 Câu chốt: ở 01-cam03 xe đỗ lệch 1,4 → 18,7 px từ frame 8 và xe chạy lệch 20,5 px (bằng xe đỗ) → calibration (`SNS`); ở 03-cam05 xe đỗ chỉ 2,1 px nhưng xe chạy 9,6 px, dốc 2,92 px/(m/s) → đồng bộ thời gian (`SNS`/`PRC`).
 
+## Kiểm chéo bằng số liệu thô (KHÔNG phải lượt mở ảnh)
+
+Đọc trực tiếp `labels.json` và point cloud `lidar/*.pcd` (điểm cao hơn mặt đường 0,2 m, cùng cách đếm với luật `no_support`). Đây là bằng chứng số, không tính vào quỹ 30 lượt và không thay cho xác nhận trên CVAT; cột `checked`/`correct` chỉ điền sau khi có người mở ảnh.
+
+| Cờ | Số liệu thô | Gợi ý kết luận | Lượt CVAT để chốt |
+| --- | --- | --- | --- |
+| 01 · track 3 · size_drift | `l` = 4,35 m ở f0–9, nhảy lên 5,44 m từ f10. Điểm LiDAR trong hộp trải dọc ±2,2 m (≈ 4,4 m) ở cả f5 và f12 → xe không đổi, hộp dài thêm ≈ 1,1 m | Đúng · `LBL` | f12 cam01 |
+| 03 · track 2 · yaw_flip | yaw = −3,14 ở f4–5, 0,00 ở f6–9, −3,14 lại từ f10; xe đỗ (0,48 m/s) | Đúng · `LBL` | f7 cam01 |
+| 03 · track 4 / 6 · implied_speed | f11: t4 (23,0; 5,4), t6 (31,5; 5,3) → f12: t4 (31,5; 5,3), t6 (23,1; 5,3). Hai xe đỗ đổi tọa độ cho nhau đúng 8,5 m | Đúng · nhầm ID · `LBL` | f11 và f12 cam03 |
+| 04 · track 5 · size_plausible | l = 9,50 m. Điểm LiDAR (theo dải 1 m dọc hộp): 0, 0, 93, 48, 45, 59, 40, 90, 0, 0 → điểm chỉ phủ ≈ 6 m giữa, hai đầu 2 m trống, không có khoảng hở giữa (không phải 2 xe) | Đúng · hộp quá dài cho một xe · `LBL` | f5 cam01 |
+| 04 · track 90 · no_support | 0 điểm trên mặt đường trong hộp ở cả 8 frame f4–11 (xe đỗ bên cạnh, track 1, có 367 điểm); không khớp detection 2D nào | Đúng · box ma · `MDL`/`LBL` | f7 cam01 |
+| 01 · cam03 · calib_step | Xem bảng px xe đỗ / xe chạy ở trên (1,4 → 18,7 px từ f8, xe chạy 20,5 px) | Đúng · calibration · `SNS` | f7 và f8 cam03 |
+| 03 · cam05 · moving_only | Xe đỗ 2,1 px, xe chạy 9,6 px, dốc 2,92 px/(m/s) | Đúng · đồng bộ · `SNS`/`PRC` | f2 cam05 (xe đỗ + xe chạy) |
+
 Nhánh C: recall = … / … (mẫu số = số lỗi nhóm đã xác nhận; đây là ước lượng).

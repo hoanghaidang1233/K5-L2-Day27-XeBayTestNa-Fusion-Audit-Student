@@ -25,9 +25,10 @@ Mã nguyên nhân: `LBL` (người gán nhãn; box ma chấp nhận cả `MDL`),
 
 ## Tóm tắt
 
-- 12 camera × sequence: 10 Release, 2 Rework (01-cam03 từ f8: calibration; 03-cam05: đồng bộ). Không Hold cả sequence nào.
-- 6 track có cờ nhãn: tất cả Hold chờ CVAT, dự kiến Rework (5 `LBL`, 1 `MDL`).
-- Lượt CVAT P4 đề nghị P3 dùng (≤ 30): 01-cam03 f7 vs f8 (2), 03-cam05 f2 và f15 (2), 6 track nhãn (6) = 10 lượt.
+- 15 camera × sequence (gồm holdout 05): 12 Release, 3 Rework (01-cam03 từ f8 và 05-cam01 từ f12: calibration; 03-cam05: đồng bộ). Không Hold cả sequence nào.
+- 8 cờ nhãn ở 6 đơn vị track: tất cả Hold chờ CVAT, dự kiến Rework (5 `LBL` gồm 05-t3↔t8, 1 `MDL`).
+- Holdout 05 chạy một lần với ngưỡng đã khóa `lock-d27` vẫn bắt được đúng hai kiểu lỗi đã gặp ở 4 sequence luyện (bước nhảy calibration, nhầm ID) → ngưỡng tổng quát được.
+- Lượt CVAT P4 đề nghị P3 dùng (≤ 30): 01-cam03 f7 vs f8 (2), 03-cam05 f2 và f15 (2), 6 đơn vị track nhãn (6 lượt, 05-t3↔t8 xem f14/f15) + 05-cam01 f11 vs f12 (2) = 14 lượt.
 
 ## Ghi chú ràng buộc
 

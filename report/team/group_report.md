@@ -19,7 +19,11 @@
 
 Tóm tắt cờ phát hiện trong `ket-qua/flags_holdout.csv` sau tag `lock-d27`:
 
-Chưa chạy: chờ coach phát `day27_holdout_seq05.zip` sau khi nhóm push tag `lock-d27`. Seq05 chạy đúng một lần với ngưỡng đã khóa; đến lúc đó cả 3 camera của seq05 để **Hold** (`chua_kiem`) trong `qc6.csv`.
+Chạy đúng một lần sau tag `lock-d27`, ngưỡng không đổi (đã kiểm `git diff lock-d27 -- ket-qua/thresholds.yaml` rỗng). 3 cờ:
+
+- `calib_step` cam01 frame 12–19, 0,75° (> 0,5°): xe đỗ 2,3 → 13,4 px, xe chạy 2,1 → 12,4 px, lệch như nhau → **calibration** (`SNS`), Rework cam01 từ f12.
+- `implied_speed` track 3 và track 8, frame 14–15 (95 / 91 m/s): hai track đổi tọa độ cho nhau tại f15 → **nhầm ID** (`LBL`), Hold → Rework.
+- cam03 và cam05: 0 cờ, xe đỗ 2,3 / 2,2 px, xe chạy 2,6 / 2,1 px → Release.
 
 ## 4. Quyết định bàn giao và điều kiện
 
@@ -35,7 +39,9 @@ Tổng hợp quyết định theo đơn vị nhỏ nhất (chi tiết trong `ket
 | 04 · track 5 · frame 0–19 | Hold → Rework (`LBL`, l = 9,50 m) | Xác nhận xe dài thật (đổi lớp) hay box gộp 2 xe (tách box) |
 | 04 · track 90 · frame 4–11 | Hold → Rework (`MDL`/`LBL`, box ma < 10 điểm) | Xác nhận; xóa track 90 |
 | 10 camera × sequence còn lại của seq 01–04 | Release | Xe đỗ 1,6–3,1 px, xe chạy 1,7–3,1 px |
-| 05 · cam01/03/05 | Hold (`chua_kiem`) | Chạy holdout một lần sau `lock-d27` rồi cập nhật |
+| 05 · cam01 · frame 12–19 | Rework (`SNS`, calibration 0,75°) | Calib lại cam01; mở khi xe đỗ f12–19 ≤ 3 px. Frame 0–11 Release |
+| 05 · track 3 ↔ 8 · frame 15–19 | Hold → Rework (`LBL`, nhầm ID, 95 / 91 m/s) | Xác nhận; hoán đổi lại ID |
+| 05 · cam03, cam05 | Release | 0 cờ |
 
 Các dòng Hold → Rework chuyển thành Rework khi cờ được xác nhận `correct=yes`, hoặc về Release nếu `correct=no`.
 

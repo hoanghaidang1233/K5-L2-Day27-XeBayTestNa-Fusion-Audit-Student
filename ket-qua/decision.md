@@ -16,7 +16,10 @@ Người lập: P4 (Trưởng QC). Bằng chứng px: `ket-qua/qc_px_static_movi
 | 04 | track 5, frame 0–19 | Hold → Rework (`LBL`) | `l` = 9,50 m mọi frame (dải xe con 3,0–6,0 m) | P3 xác nhận: một xe dài thật (xe buýt/tải → đổi lớp) hay box gộp 2 xe (tách box) |
 | 04 | track 90, frame 4–11 | Hold → Rework (`MDL`; `LBL` cũng chấp nhận) | 8 frame, < 10 điểm LiDAR trong box, đứng yên tại (22,0; −9,0), không khớp detection 2D nào (residual trống) → box ma | P3 xác nhận; xóa track 90 |
 | 04 | cam01, cam03, cam05 | Release | Xe đỗ 2,6 / 1,8 / 3,1 px; xe chạy 2,1 / 2,9 / 2,3 px | — |
-| 05 (holdout) | cam01, cam03, cam05 | Hold (`chua_kiem`) | Chưa nhận `day27_holdout_seq05.zip` | Chạy `fusion_checks_l2.py` một lần với ngưỡng đã khóa `lock-d27` và `p4_qc_evidence.py --seqs 05`, rồi điền lại |
+| 05 | cam01, frame 0–11 | Release | Xe đỗ 2,3 px, xe chạy 2,1 px | — |
+| 05 | cam01, frame 12–19 | Rework (`SNS`) | `calib_step` 0,75° (> 0,5°) từ f12: xe đỗ 2,3 → 13,4 px, xe chạy 2,1 → 12,4 px, lệch như nhau → calibration (`ket-qua/qc_px_seq05.csv`) | Calib lại extrinsic cam01 từ frame 12; mở lại khi px trung vị xe đỗ cam01 f12–19 ≤ 3 px và `calib_step` hết cờ |
+| 05 | track 3 ↔ 8, frame 15–19 | Hold → Rework (`LBL`) | Tại f15 hai track đổi tọa độ: t3 (18,9; −6,1) → (13,6; 1,8), t8 (14,3; 1,8) → (18,9; −6,0); tốc độ ngầm 95 / 91 m/s (> 50). t3 là xe đỗ (0,66 m/s), t8 xe chạy (6,18 m/s) → nhầm ID | Xác nhận CVAT f14/f15; hoán đổi lại ID 3/8 từ f15 |
+| 05 | cam03, cam05 | Release | Xe đỗ 2,3 / 2,2 px; xe chạy 2,6 / 2,1 px; 0 cờ | — |
 
 Mã nguyên nhân: `LBL` (người gán nhãn; box ma chấp nhận cả `MDL`), `MDL` (mô hình tiền gán nhãn / box ma), `SNS` (cảm biến/calib; đồng bộ chấp nhận cả `PRC`), `PRC` (quy trình/xử lý dữ liệu; đồng bộ chấp nhận cả `SNS`).
 

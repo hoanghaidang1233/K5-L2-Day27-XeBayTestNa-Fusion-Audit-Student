@@ -11,6 +11,6 @@ seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_ca
 04,cam01,-,khong,0,0,,Release,
 04,cam03,-,khong,0,0,,Release,
 04,cam05,-,khong,0,0,,Release,
-05,cam01,-,chua_kiem,0,0,chua_kiem,Hold,"Holdout seq05 chua phat: chay fusion_checks_l2.py mot lan voi nguong da khoa lock-d27 va scripts/p4_qc_evidence.py --seqs 05, roi dien lai dong nay"
-05,cam03,-,chua_kiem,0,0,chua_kiem,Hold,"Holdout seq05 chua phat: chay fusion_checks_l2.py mot lan voi nguong da khoa lock-d27 va scripts/p4_qc_evidence.py --seqs 05, roi dien lai dong nay"
-05,cam05,-,chua_kiem,0,0,chua_kiem,Hold,"Holdout seq05 chua phat: chay fusion_checks_l2.py mot lan voi nguong da khoa lock-d27 va scripts/p4_qc_evidence.py --seqs 05, roi dien lai dong nay"
+05,cam01,12,khong,0,0,SNS,Rework,"Rework cam01 tu frame 12-19: calib lai extrinsic cam01 (xe do 2.3 px f0-11 -> 13.4 px f12-19 ~0.75 deg; xe chay 2.1 -> 12.4 px lech nhu xe do); frame 0-11 Release; mo lai khi px trung vi xe do cam01 f12-19 <= 3 px va calib_step het co; cho xac nhan CVAT"
+05,cam03,-,khong,0,0,,Release,
+05,cam05,-,khong,0,0,,Release,

@@ -1,0 +1,4 @@
+seq,cam,static_px,moving_px,gap_px,static_px_f<12,static_px_f>=12,moving_px_f<12,moving_px_f>=12,slope_px_per_ms,intercept_px,signature
+05,cam01,5.4,3.2,-2.2,2.3,13.4,2.1,12.4,-0.18,4.9,ok
+05,cam03,2.3,2.6,0.3,2.3,2.3,2.9,2.1,0.04,2.5,ok
+05,cam05,2.2,2.1,-0.1,2.4,1.9,2.2,1.7,0.14,2.3,ok

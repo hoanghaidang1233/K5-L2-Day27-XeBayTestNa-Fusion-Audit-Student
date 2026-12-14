@@ -114,8 +114,8 @@ def main():
               ["01 · cam03 f8–19 · Rework (SNS): calib lại cam03; mở khi xe đỗ ≤ 3 px. f0–7 Release.",
                "03 · cam05 · Rework xe chạy (SNS/PRC): bù time offset; mở khi gap ≤ 6 px mọi frame.",
                "01-t3 l +25% · 03-t2 yaw 180° · 03-t4↔t6 nhầm ID 84 m/s · 04-t5 l 9,50 m · 04-t90 box ma",
-               "   → Hold, chuyển Rework (LBL / MDL) khi cờ được xác nhận đúng trên CVAT.",
-               "05 · cam01 f12–19 · Rework (SNS, 0,75°) · 05-t3↔t8 nhầm ID 95/91 m/s → Hold.",
+               "   → cả 6 đơn vị đã xác nhận đúng trên ảnh → Rework (LBL / MDL).",
+               "05 · cam01 f12–19 · Rework (SNS, 0,75°) · 05-t3↔t8 nhầm ID 95/91 m/s → Rework (LBL).",
                "10/12 camera của seq 01–04 và cam03, cam05 của seq05: Release."])
     print(f"-> {OUT / 'present.pdf'}")
 

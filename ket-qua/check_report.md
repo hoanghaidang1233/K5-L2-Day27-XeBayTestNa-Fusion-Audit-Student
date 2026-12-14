@@ -4,14 +4,16 @@ Cờ sinh bằng `scripts/fusion_checks_l2.py` với `ket-qua/thresholds.yaml` (
 
 | Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| calib_step | 01 | 1 | | | | | cam03 f8–19, 1,10° (> 0,5°) |
-| moving_only | 03 | 1 | | | | | cam05 f0–9, xe chạy − xe đỗ = 9,7 px (> 6 px) |
-| size_plausible | 04 | 1 | | | | | track 5, l = 9,50 m (dải 3,0–6,0 m) |
-| size_drift | 01 | 1 | | | | | track 3 f10–19, +25 % so với các frame đầu |
-| yaw_flip | 03 | 1 | | | | | track 2 f6–9, nhảy 180° (> 120°) |
-| implied_speed | 03 | 2 | | | | | track 4 và 6 f11–12, 84 m/s (> 50 m/s) |
-| no_support | 04 | 1 | | | | | track 90 f4–11, < 10 điểm LiDAR |
-| **Tổng** | | **8** | | | | | Luật nào < 3 cờ thì xem hết |
+| calib_step | 01 | 1 | 1 | 1 | 0 | 1/1 | cam03 f8–19 1.10 deg |
+| size_drift | 01 | 1 | 1 | 1 | 0 | 1/1 | t3 f10–19 25% vs first frames |
+| implied_speed | 03 | 2 | 2 | 2 | 0 | 2/2 | t4 f11–12 84 m/s; t6 f11–12 84 m/s |
+| moving_only | 03 | 1 | 1 | 1 | 0 | 1/1 | cam05 f0–9 moving-static 9.7 px |
+| yaw_flip | 03 | 1 | 1 | 1 | 0 | 1/1 | t2 f6–9 heading jump > threshold |
+| no_support | 04 | 1 | 1 | 1 | 0 | 1/1 | t90 f4–11 < 10 pts |
+| size_plausible | 04 | 1 | 1 | 1 | 0 | 1/1 | t5 f0–19 l=9.50 w=1.77 h=1.50 |
+| calib_step | 05 (holdout) | 1 | 1 | 1 | 0 | 1/1 | cam01 f12–19 0.75 deg |
+| implied_speed | 05 (holdout) | 2 | 2 | 2 | 0 | 2/2 | t3 f14–15 95 m/s; t8 f14–15 91 m/s |
+| **Tổng** | | **11** | **11** | **11** | **0** | **11/11** | Quỹ lượt đã dùng 14/30 |
 
 Sequence sạch (nếu có) và ngưỡng đã chỉnh vì nó:
 

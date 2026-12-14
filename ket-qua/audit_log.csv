@@ -1,1 +1,15 @@
 seq,frame,track_id,cam,reviewer,reason,finding
+sequence_01,7,2,cam03,P1,calib_step: moc truoc buoc nhay f8 - xe do,"f6 va f7: hop t2 om khit xe do mau cam, canh hop trung detection 2D; chua lech truoc f8"
+sequence_01,8,2,cam03,P1,calib_step: frame bat dau co - xe do,"f8: hop t2 (xe do) doi sang trai so voi than xe cam, cac hop xe do khac cung doi cung huong; f7 con khop"
+sequence_01,8,7,cam03,P1,calib_step: xe chay cung frame - lech nhu xe do?,"f8: hop xe chay t7/t9 doi sang trai cung huong va cung co voi xe do t2 -> lech do calib, khong phai dong bo"
+sequence_01,12,3,cam01,P1,size_drift +25% tu f10,"f9 duoi hop t3 ket thuc dung duoi xe; f12 hop t3 dai hon than xe, chom sang xe do mau do phia truoc"
+sequence_03,2,5,cam05,P3,moving_only: xe do cung frame,"f1 va f2: hop t5 (xe do) om khit xe xanh la, trung detection 2D"
+sequence_03,2,7,cam05,P3,moving_only 9.7 px: xe chay,"f2: hop t7 (xe chay) lech sang phai/xuong khoi than xe xanh duong, trong khi xe do t5 cung frame van khop"
+sequence_03,7,2,cam01,P3,yaw_flip 180 do f6-9,"f5 mui huong t2 chi sang trai, f6 chi nguoc sang phai, f10 chi lai sang trai; hinh hop khong doi, chi yaw lat 180 do"
+sequence_03,11,4,cam03,P3,implied_speed 84 m/s: truoc buoc nhay,"f10 va f11: ID 4 nam tren xe xanh la ben trai, hop khit than xe"
+sequence_03,12,6,cam03,P3,implied_speed 84 m/s: sau buoc nhay,"f12: ID 6 nhay sang xe xanh la ben trai (cho cua ID 4 o f11), ID 4 sang xe o xa ben phai -> hai ID doi cho"
+sequence_04,5,5,cam01,P4,size_plausible l=9.50 m,"f5: hop t5 dai hon han detection 2D cua xe phia sau, keo qua xe vang-xanh; khong thay xe dai 9.5 m tuong ung"
+sequence_04,7,90,cam01,P4,no_support <10 diem f4-11,"f6 va f7: hop t90 nam tren mat duong trong giua hai xe, khong co xe, khong co detection 2D -> box ma"
+sequence_05,12,1,cam01,P5,calib_step 0.75 do tu f12 - xe do,f11 cac hop xe do t3/t5 khop than xe; f12 cac hop nay doi sang trai khoi than xe cung mot khoang -> calib
+sequence_05,15,3,cam05,P5,implied_speed 95 m/s,f14 ID 3 tren xe vang-xanh canh xe do; f15 ID 3 nhay sang xe tim ben trai
+sequence_05,15,8,cam05,P5,implied_speed 91 m/s,f14 ID 8 tren xe tim ben trai; f15 ID 8 sang xe vang-xanh cho cua ID 3 -> ID 3 va 8 doi cho

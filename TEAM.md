@@ -4,7 +4,7 @@
 
 - Tên nhóm (mã nhóm): XeBayTestNa
 - Lớp / Level: K5 - L2
-- Nhánh thực hiện: A / B / C
+- Nhánh thực hiện: A
 - Repo nhóm: `K5-L2-Day27-XeBayTestNa-Fusion-Audit-Student`
 
 ## Thành viên

@@ -1,12 +1,12 @@
-# Day 27 · ngưỡng của nhóm. Mỗi dòng một lý do lấy từ track_health_0N.csv.
-calib_deg: 0.5          # tiêu chí lô, không đổi
-calib_min_frames: 3     # lý do:
-moving_px: 6.0          # lý do:
-moving_speed_ms: 1.0    # lý do:
-size_cv: 0.05           # lý do:
-yaw_jump_deg: 120       # lý do:
-v_max_car_ms: 50        # lý do:
-no_support_frames: 3    # lý do:
+# Day 27 thresholds — nhóm XeBayTestNa. Nhánh A: chỉ chỉnh số, lý do ghi ở check_report.md.
+calib_deg: 0.5          # CỐ ĐỊNH theo tiêu chí lô, không đổi
+calib_min_frames: 3     # giữ mặc định — lọc nhiễu 1-frame, giữ độ nhạy với lỗi kéo dài
+moving_px: 6.0           # giữ mặc định — trên cụm sạch (seq01/02 max 4.6px), dưới đuôi lỗi seq03/04
+moving_speed_ms: 1.0
+size_cv: 0.05            # giữ mặc định — nằm giữa p90 (0.011) và p95 (0.061) của seq01
+yaw_jump_deg: 120        # giữ mặc định — giữa p95 (99°) và p99 (163.8°) của seq03
+v_max_car_ms: 50         # giữ mặc định — xa max tốc độ thật quan sát (13.36 m/s)
+no_support_frames: 3
 min_points: 10
 match_gate_px: 120
 car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}

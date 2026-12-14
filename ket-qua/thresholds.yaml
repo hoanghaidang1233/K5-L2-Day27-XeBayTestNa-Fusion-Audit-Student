@@ -1,12 +1,13 @@
-# Day 27 thresholds — nhóm XeBayTestNa. Nhánh A: chỉ chỉnh số, lý do ghi ở check_report.md.
-calib_deg: 0.5          # CỐ ĐỊNH theo tiêu chí lô, không đổi
-calib_min_frames: 3     # giữ mặc định — lọc nhiễu 1-frame, giữ độ nhạy với lỗi kéo dài
-moving_px: 6.0           # giữ mặc định — trên cụm sạch (seq01/02 max 4.6px), dưới đuôi lỗi seq03/04
-moving_speed_ms: 1.0
-size_cv: 0.05            # giữ mặc định — nằm giữa p90 (0.011) và p95 (0.061) của seq01
-yaw_jump_deg: 120        # giữ mặc định — giữa p95 (99°) và p99 (163.8°) của seq03
-v_max_car_ms: 50         # giữ mặc định — xa max tốc độ thật quan sát (13.36 m/s)
-no_support_frames: 3
+# Day 27 thresholds — nhóm XeBayTestNa. Nhánh A: chỉ chỉnh số, lý do ghi trên từng dòng; điều chỉnh khi gặp sequence sạch ghi ở check_report.md.
+# Phân bố lấy từ ket-qua/track_health_01..04.csv (41 track trên 4 sequence).
+calib_deg: 0.5          # lý do: CỐ ĐỊNH theo tiêu chí lô, không đổi (0,5° ≈ 9 px tại tâm ảnh, fx = 1000 px)
+calib_min_frames: 3     # lý do: giữ mặc định — lọc nhiễu 1-frame; lỗi thật kéo dài 10–12 frame (calib 01-cam03 f8–19, sync 03-cam05 f0–9) nên vẫn bắt được
+moving_px: 6.0          # lý do: giữ mặc định — trên cụm sạch (seq01/02 max 4.6 px, 38/40 track ≤ 4.8 px), dưới đuôi lỗi seq03/04 (6.6 và 8.5 px)
+moving_speed_ms: 1.0    # lý do: xe đỗ có tốc độ nhãn 0.36–0.75 m/s, xe chạy 6.77–13.36 m/s; 1.0 nằm trong khoảng trống giữa hai cụm
+size_cv: 0.05           # lý do: giữ mặc định — nằm giữa p90 (0.011) và p95 (0.061) của seq01; trên 4 seq: 40/41 track ≤ 0.021, một track 0.111 (seq01 track 3)
+yaw_jump_deg: 120       # lý do: giữ mặc định — giữa p95 (99°) và p99 (163.8°) của seq03; trên 4 seq: 40/41 track 0°, một track 180° (seq03 track 2)
+v_max_car_ms: 50        # lý do: giữ mặc định — xa max tốc độ thật quan sát (13.36 m/s trên 41 track), gần 4 lần, nên chỉ bắt nhảy vị trí bất thường
+no_support_frames: 3    # lý do: giữ mặc định — mọi track thật có đủ điểm LiDAR cả 20 frame; track thiếu điểm (seq04 track 90) kéo dài 8 frame, ngưỡng 3 bắt được mà không cờ nhiễu 1–2 frame
 min_points: 10
 match_gate_px: 120
 car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}

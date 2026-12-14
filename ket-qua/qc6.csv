@@ -1,0 +1,16 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+01,cam01,-,khong,0,0,,Release,
+01,cam03,8,khong,0,0,SNS,Rework,Rework cam03 tu frame 8-19: calib lai extrinsic cam03 (xe do 1.4 px f0-7 -> 18.7 px f8-19 ~1.07 deg; xe chay 20.5 px lech nhu xe do); mo lai khi px trung vi xe do cam03 f8-19 <= 3 px va calib_step khong con co; frame 0-7 Release; cho P3 xac nhan co tren CVAT
+01,cam05,-,khong,0,0,,Release,
+02,cam01,-,khong,0,0,,Release,
+02,cam03,-,khong,0,0,,Release,
+02,cam05,-,khong,0,0,,Release,
+03,cam01,-,khong,0,0,,Release,
+03,cam03,-,khong,0,0,,Release,
+03,cam05,-,co,0,0,SNS,Rework,Rework cam05 ca seq 03 (f0-19) cho xe chay: lech dong bo (xe do 2.1 px; xe chay 9.6 px; doc 2.92 px/(m/s) chan -0.6 px); co moving_only chi f0-9 vi track 10 (79.8 px) va 8 (33.0 px) roi khung sau f4/f15; mo lai khi uoc luong va bu time offset cam05 xong va gap xe chay-xe do <= 6 px moi frame; xe do giu nguyen; cho P3 xac nhan co tren CVAT
+04,cam01,-,khong,0,0,,Release,
+04,cam03,-,khong,0,0,,Release,
+04,cam05,-,khong,0,0,,Release,
+05,cam01,-,chua_kiem,0,0,chua_kiem,Hold,"Holdout seq05 chua phat: chay fusion_checks_l2.py mot lan voi nguong da khoa lock-d27 va scripts/p4_qc_evidence.py --seqs 05, roi dien lai dong nay"
+05,cam03,-,chua_kiem,0,0,chua_kiem,Hold,"Holdout seq05 chua phat: chay fusion_checks_l2.py mot lan voi nguong da khoa lock-d27 va scripts/p4_qc_evidence.py --seqs 05, roi dien lai dong nay"
+05,cam05,-,chua_kiem,0,0,chua_kiem,Hold,"Holdout seq05 chua phat: chay fusion_checks_l2.py mot lan voi nguong da khoa lock-d27 va scripts/p4_qc_evidence.py --seqs 05, roi dien lai dong nay"

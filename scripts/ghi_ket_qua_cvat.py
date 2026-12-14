@@ -68,6 +68,8 @@ def main():
                 row["checked"], row["correct"] = "yes", "yes" if all(verdict[k]) else "no"
                 st[1] += 1
                 st[2] += row["correct"] == "yes"
+            else:  # chưa có lượt trong audit_log thì không được coi là đã xem
+                row["checked"], row["correct"] = "", ""
             st[3].append(f"{row['cam'] or 't' + row['track_id']} f{row['frame_from']}–{row['frame_to']} {row['value']}")
         with path.open("w", newline="", encoding="utf-8") as h:
             w = csv.DictWriter(h, fieldnames=list(data[0].keys()) if data else

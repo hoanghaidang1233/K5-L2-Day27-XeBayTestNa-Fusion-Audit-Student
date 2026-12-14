@@ -21,7 +21,7 @@
 - `ket-qua/track_health_01..04.csv` (commit "T2 track health + thresholds khuon").
 - `ket-qua/thresholds.yaml` — sửa định dạng lý do (commit "fix: dinh dang # ly do cho thresholds").
 - `ket-qua/check_report.md` — phần số liệu: số cờ theo luật, phân tích seq02 sạch, bảng xe đỗ / xe chạy.
-- `ket-qua/flags_0N.csv` — cột `checked` / `correct` *(điền sau khi nhóm xác nhận trên CVAT)*; `ket-qua/flags_holdout.csv` và tag `lock-d27` *(sau phút 80)*.
+- `ket-qua/flags_0N.csv` — cột `checked` / `correct` *(điền sau khi nhóm xác nhận trên CVAT)*; tag `lock-d27` (commit `3963599`, 11:07) khóa ngưỡng trước khi chạy holdout; `ket-qua/flags_holdout.csv` (seq05 chạy đúng một lần sau tag, 3 cờ) và `ket-qua/qc_px_seq05.csv`; `scripts/ghi_ket_qua_cvat.py` ghi kết quả CVAT vào `audit_log.csv`, `checked`/`correct`, precision và dựng lại slide bằng một lệnh.
 
 ## 4. Exit ticket (3 câu)
 

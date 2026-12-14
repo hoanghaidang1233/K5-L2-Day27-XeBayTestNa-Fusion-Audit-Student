@@ -13,7 +13,7 @@
 - Bảng đúng/sai bộ kiểm tra và tách calibration vs đồng bộ: xem `ket-qua/check_report.md`.
   - 01-cam03 từ frame 8: xe đỗ 1,4 → 18,7 px, xe chạy 20,5 px (lệch như nhau), hệ số chặn 19,1 px → **calibration** (`SNS`).
   - 03-cam05: xe đỗ 2,1 px, xe chạy 9,6 px, dốc 2,92 px/(m/s) → **đồng bộ thời gian** (`SNS`/`PRC`).
-- Quỹ lượt mở ảnh đã dùng: chờ P3 cập nhật từ `ket-qua/audit_log.csv` (kế hoạch 13 lượt / 30: seq01 4, seq03 5, seq04 2, seq05 2). Precision từng luật ghi dạng đúng/đã xem trong `check_report.md` sau khi xác nhận.
+- Quỹ lượt mở ảnh đã dùng: chờ P3 cập nhật từ `ket-qua/audit_log.csv` (kế hoạch 14 lượt / 30: seq01 4, seq03 5, seq04 2, seq05 3). Precision từng luật ghi dạng đúng/đã xem trong `check_report.md` sau khi xác nhận.
 
 ## 3. Kết quả sequence kiểm tra (sequence 05)
 

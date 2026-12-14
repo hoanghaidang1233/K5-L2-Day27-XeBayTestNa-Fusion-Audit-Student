@@ -21,11 +21,11 @@
 
 Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy CVAT; ai mở ảnh của sequence nào thì sang máy đó. Trưởng nhật ký là người duy nhất ghi `audit_log.csv` để quỹ 30 lượt không bị đếm trùng.
 
-## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
+## Ghi nhận T1
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+- Xe đỗ track: 1, 2, 3, 4, 5, 6
+- Xe chạy track: 7, 8, 9, 10
+- Nhân chứng đang bất đồng (nếu có): không thấy bất đồng rõ
 
 ## Cá nhân
 

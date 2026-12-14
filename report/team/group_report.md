@@ -2,29 +2,46 @@
 
 ## 1. Thông tin nhóm
 
-- Tên nhóm: ...
-- Nhánh thực hiện: A / B / C
-- Danh sách thành viên, MSSV và phân công vai: xem [TEAM.md](../../TEAM.md)
+- Tên nhóm: XeBayTestNa
+- Nhánh thực hiện: A (chỉ chỉnh ngưỡng; có thêm bảng px xe đỗ / xe chạy theo camera và hồi quy px theo tốc độ trong `ket-qua/qc_px_static_moving.csv`)
+- Danh sách thành viên, MSSV và phân công vai: xem [TEAM.md](../../TEAM.md) — P1 Trịnh Vinh Khánh, P2 Hoàng Hải Đăng, P3 Trần Ngọc Quân, P4 Nguyễn Khánh Trình, P5 Nguyễn Thiên Phúc.
 
 ## 2. Tóm tắt ngưỡng và kết quả kiểm định
 
-- Bảng ngưỡng đã khóa tại tag `lock-d27`: xem `ket-qua/thresholds.yaml`
-- Bảng đúng/sai bộ kiểm tra và tách calibration vs đồng bộ: xem `ket-qua/check_report.md`
-- Quỹ lượt mở ảnh đã dùng: `... / 30` lượt (chi tiết trong `ket-qua/audit_log.csv`)
+- Bảng ngưỡng đã khóa tại tag `lock-d27`: xem `ket-qua/thresholds.yaml`. Giữ toàn bộ ngưỡng mặc định vì trên 41 track của seq 01–04 mỗi ngưỡng nằm trong khoảng trống giữa cụm sạch và đuôi lỗi: `size_cv` 0,05 (40/41 track ≤ 0,021, một track 0,111); `yaw_jump_deg` 120 (40/41 track 0°, một track 180°); `moving_px` 6 (gap camera sạch ≤ 1,5 px, camera lỗi 7,5 px); `v_max_car_ms` 50 (tốc độ thật max 13,36 m/s); `calib_deg` 0,5 giữ theo tiêu chí lô.
+- Bộ kiểm tra báo 8 cờ trên seq 01–04: `calib_step` 1, `moving_only` 1, `size_drift` 1, `yaw_flip` 1, `implied_speed` 2, `size_plausible` 1, `no_support` 1. Seq02 không có cờ; số đo của seq02 nằm xa mọi ngưỡng nên kết luận sạch, không chỉnh ngưỡng.
+- Bảng đúng/sai bộ kiểm tra và tách calibration vs đồng bộ: xem `ket-qua/check_report.md`.
+  - 01-cam03 từ frame 8: xe đỗ 1,4 → 18,7 px, xe chạy 20,5 px (lệch như nhau), hệ số chặn 19,1 px → **calibration** (`SNS`).
+  - 03-cam05: xe đỗ 2,1 px, xe chạy 9,6 px, dốc 2,92 px/(m/s) → **đồng bộ thời gian** (`SNS`/`PRC`).
+- Quỹ lượt mở ảnh đã dùng: chờ P3 cập nhật từ `ket-qua/audit_log.csv` (kế hoạch 11 lượt / 30: seq01 4, seq03 5, seq04 2). Precision từng luật ghi dạng đúng/đã xem trong `check_report.md` sau khi xác nhận.
 
 ## 3. Kết quả sequence kiểm tra (sequence 05)
 
 Tóm tắt cờ phát hiện trong `ket-qua/flags_holdout.csv` sau tag `lock-d27`:
 
-...
+Chưa chạy: chờ coach phát `day27_holdout_seq05.zip` sau khi nhóm push tag `lock-d27`. Seq05 chạy đúng một lần với ngưỡng đã khóa; đến lúc đó cả 3 camera của seq05 để **Hold** (`chua_kiem`) trong `qc6.csv`.
 
 ## 4. Quyết định bàn giao và điều kiện
 
 Tổng hợp quyết định theo đơn vị nhỏ nhất (chi tiết trong `ket-qua/qc6.csv` và `ket-qua/decision.md`):
 
-...
+| Đơn vị | Quyết định | Điều kiện mở lại |
+| --- | --- | --- |
+| 01 · cam03 · frame 8–19 | Rework (`SNS`, calibration) | Calib lại extrinsic cam03; mở khi px trung vị xe đỗ f8–19 ≤ 3 px và `calib_step` hết cờ. Frame 0–7 Release |
+| 03 · cam05 · xe chạy, frame 0–19 | Rework (`SNS`/`PRC`, đồng bộ) | Ước lượng và bù time offset cam05; mở khi gap xe chạy − xe đỗ ≤ 6 px mọi frame |
+| 01 · track 3 · frame 10–19 | Hold → Rework (`LBL`, kích thước trôi +25 %) | Xác nhận trên CVAT; sửa `l` về 4,35 m |
+| 03 · track 2 · frame 6–9 | Hold → Rework (`LBL`, yaw lật 180°) | Xác nhận; sửa yaw về −3,14 |
+| 03 · track 4 ↔ 6 · frame 12–19 | Hold → Rework (`LBL`, nhầm ID, 84 m/s) | Xác nhận; hoán đổi lại ID |
+| 04 · track 5 · frame 0–19 | Hold → Rework (`LBL`, l = 9,50 m) | Xác nhận xe dài thật (đổi lớp) hay box gộp 2 xe (tách box) |
+| 04 · track 90 · frame 4–11 | Hold → Rework (`MDL`/`LBL`, box ma < 10 điểm) | Xác nhận; xóa track 90 |
+| 10 camera × sequence còn lại của seq 01–04 | Release | Xe đỗ 1,6–3,1 px, xe chạy 1,7–3,1 px |
+| 05 · cam01/03/05 | Hold (`chua_kiem`) | Chạy holdout một lần sau `lock-d27` rồi cập nhật |
+
+Các dòng Hold → Rework chuyển thành Rework khi cờ được xác nhận `correct=yes`, hoặc về Release nếu `correct=no`.
 
 ## 5. Tổng hợp đóng góp và phần nâng cao (nếu có)
 
 - Chi tiết đóng góp cá nhân và Exit ticket nằm trong từng tệp `report/team/<MSSV>_<HoTen>.md`.
-- Nếu có làm phần cộng điểm Xưởng tính năng CVAT: xem `ket-qua/cvat_features.md` và mã trong `ket-qua/tinh-nang/`.
+- Phân công: P1 chốt ngưỡng và lý do; P2 chạy `labkit`, `fusion_checks_l2.py`, sửa định dạng lý do ngưỡng, số liệu `check_report.md`, tag và push; P3 nhật ký và quỹ lượt CVAT; P4 `qc6.csv`, `decision.md`, `scripts/p4_qc_evidence.py` (px xe đỗ / xe chạy và hồi quy theo tốc độ); P5 `TEAM.md`, giữ giờ, slide và báo cáo nhóm.
+- Dùng AI: nhóm dùng trợ lý AI trên số liệu và mã nguồn (không đưa ảnh vào) để soát định dạng ngưỡng, tổng hợp số trong `check_report.md` và soạn khung báo cáo. Nhóm kiểm lại bằng cách chạy lại `fusion_checks_l2.py` (cờ không đổi), đối chiếu từng con số với `track_health_0N.csv` và `qc_px_static_moving.csv`, và chạy `labkit --checkpoint`.
+- Không làm phần cộng điểm Xưởng tính năng CVAT.

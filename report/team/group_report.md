@@ -48,6 +48,6 @@ Cả 11 cờ (8 cờ seq 01–04, 3 cờ holdout) đã được xác nhận `cor
 ## 5. Tổng hợp đóng góp và phần nâng cao (nếu có)
 
 - Chi tiết đóng góp cá nhân và Exit ticket nằm trong từng tệp `report/team/<MSSV>_<HoTen>.md`.
-- Phân công: P1 chốt ngưỡng và lý do; P2 chạy `labkit`, `fusion_checks_l2.py`, sửa định dạng lý do ngưỡng, số liệu `check_report.md`, tag và push; P3 nhật ký và quỹ lượt CVAT; P4 `qc6.csv`, `decision.md`, `scripts/p4_qc_evidence.py` (px xe đỗ / xe chạy và hồi quy theo tốc độ); P5 `TEAM.md`, giữ giờ, slide và báo cáo nhóm.
+- Phân công: P1 chốt ngưỡng và lý do; P2 chạy `labkit`, `fusion_checks_l2.py`, sửa định dạng lý do ngưỡng, số liệu `check_report.md`, tag và push; P3 nhật ký và quỹ lượt CVAT; P4 `qc6.csv`, `decision.md`, `scripts/p4_qc_evidence.py` (px xe đỗ / xe chạy và hồi quy theo tốc độ); P5 `TEAM.md`, giữ giờ, slide, báo cáo nhóm và máy CVAT `seq05` (holdout).
 - Dùng AI: nhóm dùng trợ lý AI trên số liệu và mã nguồn để soát định dạng ngưỡng, tổng hợp số trong `check_report.md` và soạn khung báo cáo. Nhóm kiểm lại bằng cách chạy lại `fusion_checks_l2.py` (cờ không đổi), đối chiếu từng con số với `track_health_0N.csv` và `qc_px_static_moving.csv`, và chạy `labkit --checkpoint`. Với 14 lượt mở ảnh, trợ lý AI dựng ảnh chiếu cuboid lên camera (cùng hình học với CVAT, kèm detection 2D và mũi tên hướng đầu xe) và đọc ảnh đó để viết nháp cột `finding` trong `audit_log.csv`; cột `reviewer` là người phụ trách máy của sequence đó.
 - Không làm phần cộng điểm Xưởng tính năng CVAT.

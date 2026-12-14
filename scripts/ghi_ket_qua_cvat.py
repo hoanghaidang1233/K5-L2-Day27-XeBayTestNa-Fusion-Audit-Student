@@ -33,6 +33,8 @@ def key_of(seq, row):
 def main():
     rows = [r for r in csv.DictReader(SRC.open(encoding="utf-8"))
             if r["ung_ho_co"].strip().lower() in ("yes", "no")]
+    if not rows:
+        sys.exit("Chưa có lượt nào điền ung_ho_co (yes/no) trong local/ket_qua_cvat.csv: không ghi gì.")
     missing = [r["luot"] for r in rows if not r["finding"].strip()]
     if missing:
         sys.exit(f"Lượt {missing} thiếu finding: ghi điều nhìn thấy trên ảnh rồi chạy lại.")
@@ -40,7 +42,7 @@ def main():
     # 1. audit_log.csv: chỉ các lượt đã mở ảnh
     per_track, per_seq = defaultdict(int), defaultdict(int)
     with (OUT / "audit_log.csv").open("w", newline="", encoding="utf-8") as h:
-        w = csv.writer(h)
+        w = csv.writer(h, lineterminator="\n")
         w.writerow(["seq", "frame", "track_id", "cam", "reviewer", "reason", "finding"])
         for r in rows:
             w.writerow([f"sequence_{r['seq']}", r["frame"], r["track_id"], r["cam"], r["reviewer"],
@@ -73,7 +75,8 @@ def main():
             st[3].append(f"{row['cam'] or 't' + row['track_id']} f{row['frame_from']}–{row['frame_to']} {row['value']}")
         with path.open("w", newline="", encoding="utf-8") as h:
             w = csv.DictWriter(h, fieldnames=list(data[0].keys()) if data else
-                               ["seq", "kind", "cam", "track_id", "frame_from", "frame_to", "rule", "value", "checked", "correct"])
+                               ["seq", "kind", "cam", "track_id", "frame_from", "frame_to", "rule", "value", "checked", "correct"],
+                               lineterminator="\n")
             w.writeheader()
             w.writerows(data)
 
@@ -91,7 +94,7 @@ def main():
     rep = OUT / "check_report.md"
     text = rep.read_text(encoding="utf-8")
     text = re.sub(r"\| Luật \| Sequence \|.*?\n\| \*\*Tổng\*\*[^\n]*", "\n".join(lines), text, count=1, flags=re.S)
-    rep.write_text(text, encoding="utf-8")
+    rep.write_text(text, encoding="utf-8", newline="\n")
 
     # 4. số lượt trong báo cáo nhóm, rồi dựng lại slide
     gr = ROOT / "report" / "team" / "group_report.md"
@@ -99,7 +102,7 @@ def main():
     g = re.sub(r"- Quỹ lượt mở ảnh đã dùng:[^\n]*",
                f"- Quỹ lượt mở ảnh đã dùng: `{len(rows)} / 30` lượt (chi tiết trong `ket-qua/audit_log.csv`); "
                f"precision tổng {tot[2]}/{tot[1]}, từng luật trong `check_report.md`.", g, count=1)
-    gr.write_text(g, encoding="utf-8")
+    gr.write_text(g, encoding="utf-8", newline="\n")
     subprocess.run([sys.executable, str(ROOT / "scripts" / "make_present.py")], check=True)
     print(f"Đã ghi {len(rows)} lượt; cờ đã xem {tot[1]}/{tot[0]}, đúng {tot[2]}.")
 
